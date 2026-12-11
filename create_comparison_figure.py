@@ -81,26 +81,32 @@ def main():
     panel_b["rent_loss"] = -panel_b["Total fossil fuel rent loss"]
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.5))
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 6.5))
     fig.subplots_adjust(left=0.09, right=0.985, bottom=0.17, top=0.84, wspace=0.31)
 
     ax = axes[0]
     ax.scatter(panel_a["SAC"], panel_a["BCM"], s=18, color="#A9A9A9", alpha=0.72, zorder=2)
     add_diagonal(ax, panel_a["SAC"], panel_a["BCM"])
     label_countries(ax, panel_a, "SAC", "BCM", OFFSETS_A)
-    ax.set_title("A. Benefits of climate-change mitigation\nand stranded-asset costs, 2020–2050", loc="center", fontsize=11, fontweight="bold")
-    ax.set_xlabel("SAC: stranded-asset cost (trillion 2020 USD)")
-    ax.set_ylabel("BCM: benefit of climate-change mitigation (trillion 2020 USD)")
+    ax.set_title("A. Benefits of climate-change mitigation\nand stranded-asset costs, 2020–2050", loc="center", fontsize=14, 
+                 #fontweight="bold"
+                 )
+    ax.set_xlabel("Stranded-asset cost (trillion 2020 USD)", fontsize= 12)
+    ax.set_ylabel("Benefits of climate-change mitigation (trillion 2020 USD)", fontsize= 12)
+    ax.tick_params(axis="both", labelsize=12)
 
     ax = axes[1]
     ax.scatter(panel_b["avoided_damage"], panel_b["rent_loss"], s=18, color="#A9A9A9", alpha=0.72, zorder=2)
     add_diagonal(ax, panel_b["avoided_damage"], panel_b["rent_loss"])
     label_countries(ax, panel_b, "avoided_damage", "rent_loss", OFFSETS_B)
-    ax.set_title("B. Avoided economic damages and\nfossil-fuel rent loss, mid-century", loc="center", fontsize=11, fontweight="bold")
-    ax.set_xlabel("Avoided economic damage (%)")
-    ax.set_ylabel("Fossil-fuel rent loss (%)")
+    ax.set_title("B. Avoided economic damages and\nfossil-fuel rent loss, mid-century", loc="center", fontsize=14, 
+                 #fontweight="bold"
+                 )
+    ax.set_xlabel("Avoided economic damage (% of GDP)", fontsize= 12)
+    ax.set_ylabel("Fossil-fuel rent loss (% of GDP)", fontsize= 12)
     ax.xaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=1))
     ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=1))
+    ax.tick_params(axis="both", labelsize=12)
 
     fig.savefig(OUT / "sac_bcm_and_midcentury_outcomes.png", dpi=320, bbox_inches="tight")
     fig.savefig(OUT / "sac_bcm_and_midcentury_outcomes.pdf", bbox_inches="tight")

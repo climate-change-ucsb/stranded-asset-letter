@@ -131,7 +131,7 @@ def main():
     panel_a["BCM_share"] = panel_a["BCM"] / panel_a["cumulative_gdp"]
 
 
-    outcomes = pd.read_excel(ROOT / "Figure 1.xlsx", sheet_name="Capped")
+    outcomes = pd.read_excel(ROOT / "Figure_1_update_fftot_d3_recapped.xlsx", sheet_name="Capped")
     selected = outcomes.loc[
         (outcomes["Period"] == "mid-century")
         & (outcomes["Scenario"] == "stringent")
@@ -178,7 +178,7 @@ def main():
     ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=1))
     ax.tick_params(axis="both", labelsize=12)
 
-    ax.set_xlim([-0.002,0.03])
+    ax.set_xlim([-0.002,0.1])
     ax.set_ylim([-0.002,0.01])
     
     fig.savefig(OUT / "sac_bcm_and_midcentury_outcomes.png", dpi=320, bbox_inches="tight")
